@@ -18,7 +18,7 @@ using Jellyfin.Plugin.DuplicateFinder.Api.Activities;
 using Jellyfin.Plugin.DuplicateFinder.Api.Common;
 using Jellyfin.Plugin.DuplicateFinder.Api.Data;
 using Jellyfin.Plugin.DuplicateFinder.Api.Model;
-using User = Jellyfin.Data.Entities.User;
+using User = Jellyfin.Database.Implementations.Entities.User;
 
 namespace Jellyfin.Plugin.DuplicateFinder.Api
 {

@@ -153,7 +153,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Data
                 nextRow += rows.Count();
             }
 
-            using IXLWorkbook workbook = new XLWorkbook(XLEventTracking.Disabled);
+            using IXLWorkbook workbook = new XLWorkbook();
             IXLWorksheet worksheet = workbook.Worksheets.Add("ReportExport");
 
             // Add report rows

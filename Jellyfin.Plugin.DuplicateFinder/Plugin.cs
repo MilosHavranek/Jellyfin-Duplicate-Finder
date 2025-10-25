@@ -21,7 +21,7 @@ namespace Jellyfin.Plugin.DuplicateFinder
 
         public PluginConfiguration PluginConfiguration => Configuration;
 
-        public override Guid Id { get; } = new Guid("b014bf53-1954-4b6b-873b-9ec656866b4e");
+        public override Guid Id => new Guid("b014bf53-1954-4b6b-873b-9ec656866b4e");
 
         public IEnumerable<PluginPageInfo> GetPages()
         {
