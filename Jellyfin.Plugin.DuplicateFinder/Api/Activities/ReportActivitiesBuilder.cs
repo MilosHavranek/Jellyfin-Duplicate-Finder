@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Jellyfin.Database.Implementations.Entities;
+using Jellyfin.Data.Entities;
 using Jellyfin.Plugin.DuplicateFinder.Api.Common;
 using Jellyfin.Plugin.DuplicateFinder.Api.Data;
 using Jellyfin.Plugin.DuplicateFinder.Api.Model;

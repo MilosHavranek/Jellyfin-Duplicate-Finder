@@ -4,7 +4,6 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 using Jellyfin.Data.Enums;
-using Jellyfin.Database.Implementations.Enums;
 using Jellyfin.Plugin.DuplicateFinder.Api.Common;
 using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.Querying;
@@ -555,7 +554,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
                 var sortOrderIndex = sortOrders.Length > i ? i : 0;
 
                 var sortOrderValue = sortOrders.Length > sortOrderIndex ? sortOrders[sortOrderIndex] : null;
-                var sortOrder = string.Equals(sortOrderValue, "Descending", StringComparison.OrdinalIgnoreCase) ? Database.Implementations.Enums.SortOrder.Descending : Database.Implementations.Enums.SortOrder.Ascending;
+                var sortOrder = string.Equals(sortOrderValue, "Descending", StringComparison.OrdinalIgnoreCase) ? Jellyfin.Data.Enums.SortOrder.Descending : Jellyfin.Data.Enums.SortOrder.Ascending;
 
                 result[i] = (vals[i], sortOrder);
             }

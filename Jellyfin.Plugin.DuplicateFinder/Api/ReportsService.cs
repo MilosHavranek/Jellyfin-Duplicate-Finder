@@ -18,7 +18,7 @@ using Jellyfin.Plugin.DuplicateFinder.Api.Activities;
 using Jellyfin.Plugin.DuplicateFinder.Api.Common;
 using Jellyfin.Plugin.DuplicateFinder.Api.Data;
 using Jellyfin.Plugin.DuplicateFinder.Api.Model;
-using User = Jellyfin.Database.Implementations.Entities.User;
+using User = Jellyfin.Data.Entities.User;
 
 namespace Jellyfin.Plugin.DuplicateFinder.Api
 {
@@ -277,19 +277,13 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
             // Min official rating
             if (!string.IsNullOrWhiteSpace(request.MinOfficialRating))
             {
-                if (int.TryParse(request.MinOfficialRating, out var minParental))
-                {
-                    query.MinParentalRating = new ParentalRatingScore(minParental, null);
-                }
+                query.MinParentalRating = _localization.GetRatingLevel(request.MinOfficialRating);
             }
 
             // Max official rating
             if (!string.IsNullOrWhiteSpace(request.MaxOfficialRating))
             {
-                if (int.TryParse(request.MaxOfficialRating, out var maxParental))
-                {
-                    query.MaxParentalRating = new ParentalRatingScore(maxParental, null);
-                }
+                query.MaxParentalRating = _localization.GetRatingLevel(request.MaxOfficialRating);
             }
 
             query.CollapseBoxSetItems = false;
