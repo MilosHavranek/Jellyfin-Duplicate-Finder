@@ -13,6 +13,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Data
     /// <summary> A report export. </summary>
     public static class ReportExport
     {
+        private static readonly char[] _csvSeparators = { '"', ',', '\n', '\r' };
         /// <summary> Export to CSV. </summary>
         /// <param name="reportResult"> The report result. </param>
         /// <returns> A MemoryStream containing a CSV file. </returns>
@@ -21,7 +22,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Data
             static string EscapeText(string text)
             {
                 string escapedText = text.Replace("\"", "\"\"", System.StringComparison.Ordinal);
-                return text.IndexOfAny(new char[4] { '"', ',', '\n', '\r' }) == -1 ? escapedText : $"\"{escapedText}\"";
+                return text.IndexOfAny(_csvSeparators) == -1 ? escapedText : $"\"{escapedText}\"";
             }
             static void AppendRows(StreamWriter writer, List<ReportRow> rows)
             {
@@ -153,7 +154,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Data
                 nextRow += rows.Count();
             }
 
-            using IXLWorkbook workbook = new XLWorkbook();
+            using XLWorkbook workbook = new XLWorkbook();
             IXLWorksheet worksheet = workbook.Worksheets.Add("ReportExport");
 
             // Add report rows

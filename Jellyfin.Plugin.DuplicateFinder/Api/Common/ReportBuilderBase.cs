@@ -237,8 +237,9 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Common
         /// <returns> The series production year. </returns>
         protected string GetSeriesProductionYear(BaseItem item)
         {
-
+#pragma warning disable CA1305
             string productionYear = item.ProductionYear.ToString();
+#pragma warning restore CA1305
             var series = item as Series;
             if (series == null)
             {
@@ -297,9 +298,11 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Common
             var stream = GetStream(item,
                     MediaStreamType.Video);
             if (stream != null && stream.Width != null)
+#pragma warning disable CA1305
                 return string.Format(CultureInfo.InvariantCulture, "{0} * {1}",
                         stream.Width,
                         stream.Height != null ? stream.Height.ToString() : "-");
+#pragma warning restore CA1305
 
             return string.Empty;
         }

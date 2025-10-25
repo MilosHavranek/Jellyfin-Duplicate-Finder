@@ -391,7 +391,9 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Data
                     break;
 
                 case HeaderMetadata.SeasonNumber:
+#pragma warning disable CA1305
                     option.Column = (i, r) => this.GetObject<Season, string>(i, (x) => x.IndexNumber == null ? "" : x.IndexNumber.ToString());
+#pragma warning restore CA1305
                     option.Header.SortField = "IndexNumber";
                     option.Header.HeaderFieldType = ReportFieldType.Int;
                     break;
@@ -431,7 +433,9 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Data
                     break;
 
                 case HeaderMetadata.EpisodeNumber:
+#pragma warning disable CA1305
                     option.Column = (i, r) => this.GetObject<BaseItem, string>(i, (x) => x.IndexNumber == null ? "" : x.IndexNumber.ToString());
+#pragma warning restore CA1305
                     //option.Header.SortField = "IndexNumber";
                     //option.Header.HeaderFieldType = ReportFieldType.Int;
                     break;

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Net.Mime;
 using System.Threading.Tasks;
 using Jellyfin.Plugin.DuplicateFinder.Api.Common;
@@ -427,7 +428,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
 
             foreach (var (key, value) in headers)
             {
-                Response.Headers.Add(key, value);
+                Response.Headers.TryAdd(key, value);
             }
 
             return File(content, contentType);

@@ -37,11 +37,11 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api.Activities
         public ReportResult GetResult(QueryResult<ActivityLogEntry> queryResult, IReportsQuery request)
         {
             ReportDisplayType displayType = ReportHelper.GetReportDisplayType(request.DisplayType);
-            List<ReportOptions<ActivityLogEntry>> options = this.GetReportOptions<ActivityLogEntry>(request,
+            List<ReportOptions<ActivityLogEntry>> options = this.GetReportOptions(request,
                 () => this.GetDefaultHeaderMetadata(),
                 (hm) => this.GetOption(hm)).Where(x => this.DisplayTypeVisible(x.Header.DisplayType, displayType)).ToList();
 
-            var headers = GetHeaders<ActivityLogEntry>(options);
+            var headers = GetHeaders(options);
             var rows = GetReportRows(queryResult.Items, options);
 
             ReportResult result = new ReportResult { Headers = headers };

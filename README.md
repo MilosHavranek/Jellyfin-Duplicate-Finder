@@ -5,7 +5,7 @@
 <br/>
 <br/>
 <h3 align="center">Based on <a href="https://github.com/jellyfin/jellyfin-plugin-reports">Jellyfin Reports Plugin</a></h3>
-<div align="center"> 
+<div align="center">
 <a href="https://github.com/jellyfin/jellyfin-plugin-reports">
 <img alt="MIT License" src="https://img.shields.io/github/license/jellyfin/jellyfin-plugin-reports.svg"/>
 </a>
@@ -24,7 +24,7 @@ These reports can be exported to Excel and CSV formats.
 
 ## Build
 
-1. To build this plugin you will need [.Net 5.x](https://dotnet.microsoft.com/download/dotnet/5.0).
+1. To build this plugin you will need [.Net 9.x](https://dotnet.microsoft.com/download/dotnet/9.0).
 
 2. Build plugin with following command
   ```

@@ -149,11 +149,11 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
             var query = new InternalItemsQuery(user)
             {
                 IsPlayed = request.IsPlayed,
-                MediaTypes = request.GetMediaTypes(),
+                MediaTypes = request.GetMediaTypes()?.Select(mt => Enum.Parse<Jellyfin.Data.Enums.MediaType>(mt, true)).ToArray(),
                 IncludeItemTypes = request.GetIncludeItemTypes(),
                 ExcludeItemTypes = request.GetExcludeItemTypes(),
                 Recursive = request.Recursive,
-                OrderBy = request.GetOrderBy(),
+                OrderBy = request.GetOrderBy()?.Select(ob => (Enum.Parse<Jellyfin.Data.Enums.ItemSortBy>(ob.Item1, true), ob.Item2)).ToArray(),
                 IsFavorite = request.IsFavorite,
                 StartIndex = request.StartIndex,
                 IsMissing = request.IsMissing,
@@ -188,7 +188,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
                 Years = request.GetYears(),
                 ImageTypes = request.GetImageTypes().ToArray(),
                 VideoTypes = request.GetVideoTypes().ToArray(),
-                AdjacentTo = request.AdjacentTo,
+                AdjacentTo = string.IsNullOrWhiteSpace(request.AdjacentTo) ? (Guid?)null : new Guid(request.AdjacentTo),
                 ItemIds = request.GetItemIds(),
                 MinCommunityRating = request.MinCommunityRating,
                 MinCriticRating = request.MinCriticRating,
@@ -277,13 +277,19 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
             // Min official rating
             if (!string.IsNullOrWhiteSpace(request.MinOfficialRating))
             {
-                query.MinParentalRating = _localization.GetRatingLevel(request.MinOfficialRating);
+                if (int.TryParse(request.MinOfficialRating, out var minParental))
+                {
+                    query.MinParentalRating = new ParentalRatingScore(minParental, null);
+                }
             }
 
             // Max official rating
             if (!string.IsNullOrWhiteSpace(request.MaxOfficialRating))
             {
-                query.MaxParentalRating = _localization.GetRatingLevel(request.MaxOfficialRating);
+                if (int.TryParse(request.MaxOfficialRating, out var maxParental))
+                {
+                    query.MaxParentalRating = new ParentalRatingScore(maxParental, null);
+                }
             }
 
             query.CollapseBoxSetItems = false;

@@ -65,6 +65,8 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
 
     public class BaseReportRequest : IReportsQuery
     {
+        private static readonly char[] commaSeparator = new[] { ',' };
+        private static readonly char[] pipeSeparator = new[] { '|' };
         protected BaseReportRequest()
         {
             EnableImages = true;
@@ -404,46 +406,46 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
 
         public string[] GetGenres()
         {
-            return (Genres ?? string.Empty).Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+            return (Genres ?? string.Empty).Split(pipeSeparator, StringSplitOptions.RemoveEmptyEntries);
         }
 
         public string[] GetTags()
         {
-            return (Tags ?? string.Empty).Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+            return (Tags ?? string.Empty).Split(pipeSeparator, StringSplitOptions.RemoveEmptyEntries);
         }
 
         public string[] GetOfficialRatings()
         {
-            return (OfficialRatings ?? string.Empty).Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+            return (OfficialRatings ?? string.Empty).Split(pipeSeparator, StringSplitOptions.RemoveEmptyEntries);
         }
 
         public string[] GetMediaTypes()
         {
-            return (MediaTypes ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            return (MediaTypes ?? string.Empty).Split(commaSeparator, StringSplitOptions.RemoveEmptyEntries);
         }
 
         public BaseItemKind[] GetIncludeItemTypes() => GetBaseItemKinds(IncludeItemTypes);
 
         public string[] GetExcludeItemIds()
         {
-            return (ExcludeItemIds ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            return (ExcludeItemIds ?? string.Empty).Split(commaSeparator, StringSplitOptions.RemoveEmptyEntries);
         }
 
         public BaseItemKind[] GetExcludeItemTypes() => GetBaseItemKinds(ExcludeItemTypes);
 
         public int[] GetYears()
         {
-            return (Years ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray();
+            return (Years ?? string.Empty).Split(commaSeparator, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray();
         }
 
         public Guid[] GetGuids(string value)
         {
-            return (value ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(i => new Guid(i)).ToArray();
+            return (value ?? string.Empty).Split(commaSeparator, StringSplitOptions.RemoveEmptyEntries).Select(i => new Guid(i)).ToArray();
         }
 
         public string[] GetStudios()
         {
-            return (Studios ?? string.Empty).Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+            return (Studios ?? string.Empty).Split(pipeSeparator, StringSplitOptions.RemoveEmptyEntries);
         }
 
         public Guid[] GetArtistIds()
@@ -463,7 +465,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
 
         public string[] GetPersonTypes()
         {
-            return (PersonTypes ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            return (PersonTypes ?? string.Empty).Split(commaSeparator, StringSplitOptions.RemoveEmptyEntries);
         }
 
         public Guid[] GetPersonIds()
@@ -485,7 +487,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
                 return Array.Empty<VideoType>();
             }
 
-            return val.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(v => (VideoType)Enum.Parse(typeof(VideoType), v, true)).ToArray();
+            return val.Split(commaSeparator, StringSplitOptions.RemoveEmptyEntries).Select(v => Enum.Parse<VideoType>(v, true)).ToArray();
         }
 
         /// <summary>
@@ -501,7 +503,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
                 return Array.Empty<ItemFilter>();
             }
 
-            return val.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(v => (ItemFilter)Enum.Parse(typeof(ItemFilter), v, true)).ToArray();
+            return val.Split(commaSeparator, StringSplitOptions.RemoveEmptyEntries).Select(v => Enum.Parse<ItemFilter>(v, true)).ToArray();
         }
 
         /// <summary>
@@ -517,7 +519,7 @@ namespace Jellyfin.Plugin.DuplicateFinder.Api
                 return Array.Empty<ImageType>();
             }
 
-            return val.Split(',').Select(v => (ImageType)Enum.Parse(typeof(ImageType), v, true)).ToArray();
+            return val.Split(',').Select(v => Enum.Parse<ImageType>(v, true)).ToArray();
         }
 
         /// <summary>
