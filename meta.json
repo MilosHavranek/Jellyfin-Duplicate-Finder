@@ -1,0 +1,16 @@
+{
+  "category": "General",
+  "changelog": "Update to Jellyfin 10.11.0",
+  "description": "Generate Duplicate report of your media library.",
+  "guid": "b014bf53-1954-4b6b-873b-9ec656866b4e",
+  "name": "DuplicateFinder",
+  "overview": "Generate Duplicate report of your media library.",
+  "owner": "spire",
+  "targetAbi": "10.11.0.0",
+  "timestamp": "2025-10-25T11:40:00.0000000Z",
+  "version": "2.0.0.0",
+  "status": "Active",
+  "autoUpdate": false,
+  "imagePath": "",
+  "assemblies": []
+}
